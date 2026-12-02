@@ -1,0 +1,423 @@
+:root {
+--wine: #260509;
+--wine2: #4b0b12;
+--gold: #d9ad58;
+--pale: #f5e6c9;
+--blue: #173c69;
+}
+{
+box-sizing: border-box;
+}
+html, body {
+margin: 0;
+min-height: 100%;
+background: #100205;
+color: var(--pale);
+}
+body {
+font-family: 'Cairo', sans-serif;
+overflow-x: hidden;
+}
+.ambient-glow {
+position: fixed;
+inset: 0;
+pointer-events: none;
+background:
+radial-gradient(ellipse at 50% 40%, rgba(130,28,27,.28), transparent 60%),
+linear-gradient(130deg,#100205,#260509 55%,#160307);
+z-index: 0;
+}
+.gold-dust {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 1;
+opacity: .55;
+background-image:
+radial-gradient(#e8c36e 1px,transparent 1.5px),
+radial-gradient(#d59b43 1px,transparent 1.5px);
+background-size: 83px 97px,127px 139px;
+background-position: 0 0,40px 60px;
+animation: dust 18s linear infinite;
+}
+@keyframes dust {
+to {
+background-position: 0 -300px,40px -240px;
+}
+}
+main {
+position: relative;
+z-index: 2;
+min-height: 100svh;
+}
+.scene {
+display: none;
+position: relative;
+min-height: 100svh;
+width: 100%;
+padding: 54px 22px 90px;
+overflow: hidden;
+text-align: center;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+animation: sceneIn 1s ease both;
+}
+.scene.active {
+display: flex;
+}
+@keyframes sceneIn {
+from {
+opacity: 0;
+transform: translateY(18px) scale(.99);
+}
+to {
+opacity: 1;
+transform: none;
+}
+}
+/* البداية */
+.hero {
+background:
+radial-gradient(ellipse at center,#4a0c13 0%,#260509 56%,#170307 100%);
+}
+.hero:before,
+.hero:after {
+content: "";
+position: absolute;
+inset: 15px;
+border: 1px solid rgba(217,173,88,.5);
+pointer-events: none;
+}
+.hero:after {
+inset: 23px;
+border: 1px solid rgba(217,173,88,.2);
+}
+.moon {
+font-size: 76px;
+color: var(--gold);
+text-shadow: 0 0 25px #b77b22;
+margin: 12px 0 6px;
+animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+50% {
+transform: translateY(-9px);
+}
+}
+.eyebrow,
+.small-title,
+.section-mark {
+color: #e7c987;
+letter-spacing: 2px;
+font-size: 14px;
+}
+.gold-line {
+width: 100px;
+height: 1px;
+background: linear-gradient(90deg,transparent,var(--gold),transparent);
+margin: 18px auto;
+}
+.hero h1 {
+font-family: 'Amiri',serif;
+font-size: clamp(42px,10vw,66px);
+line-height: 1.35;
+margin: 12px 0;
+color: #fff1d5;
+text-shadow: 0 3px 20px #000;
+}
+.hero h1 span,
+.groom-scene h2 span {
+color: var(--gold);
+}
+.intro {
+font-family: 'Amiri',serif;
+font-size: 22px;
+color: #e7d4b1;
+margin: 14px 0 32px;
+}
+/* شرائط الجرتق */
+.hanging {
+position: absolute;
+top: 0;
+display: flex;
+gap: 9px;
+height: 190px;
+align-items: flex-start;
+}
+.hanging.left-ribbons {
+left: 7%;
+}
+.hanging.right-ribbons {
+right: 7%;
+}
+.hanging i {
+display: block;
+width: 7px;
+height: 125px;
+background:
+repeating-linear-gradient(
+180deg,
+#d8a64d 0 8px,
+#173d70 8px 15px,
+#8c1721 15px 22px
+);
+box-shadow: 0 0 7px #d5a14c;
+}
+.hanging i:nth-child(2) {
+height: 155px;
+}
+.hanging i:nth-child(3) {
+height: 105px;
+}
+.hanging b {
+position: absolute;
+top: 115px;
+left: 0;
+color: var(--gold);
+font-size: 26px;
+text-shadow: 0 0 12px #e7b84e;
+}
+.right-ribbons b {
+top: 145px;
+}
+.bottom-ornament {
+position: absolute;
+bottom: 35px;
+color: var(--gold);
+letter-spacing: 12px;
+}
+/* الأزرار */
+.gold-button {
+border: 1px solid #f0d18c;
+color: #2a090b;
+background:
+linear-gradient(135deg,#f3d99c,#c58b36 55%,#f0d69b);
+padding: 14px 28px;
+border-radius: 3px;
+font: 700 15px 'Cairo',sans-serif;
+text-decoration: none;
+box-shadow: 0 8px 28px #0008;
+cursor: pointer;
+transition: .3s;
+display: inline-flex;
+gap: 12px;
+align-items: center;
+justify-content: center;
+}
+.gold-button:hover {
+transform: translateY(-3px);
+filter: brightness(1.08);
+}
+/* صورة العريس */
+.groom-scene {
+background:
+radial-gradient(ellipse at center,#4b0b12,#1a0307);
+}
+.portrait-frame {
+width: min(78vw,360px);
+padding: 10px;
+border: 1px solid var(--gold);
+box-shadow:
+0 0 0 5px #4b0b12,
+0 0 0 6px #9d743a,
+0 20px 50px #0009;
+position: relative;
+margin: 20px auto;
+}
+.groom-photo {
+width: 100%;
+height: auto;
+display: block;
+max-height: 57svh;
+object-fit: cover;
+object-position: center 24%;
+}
+.frame-corner {
+position: absolute;
+width: 35px;
+height: 35px;
+border-color: #f0d18c;
+z-index: 2;
+}
+.
+
+frame-corner.top {
+top: -7px;
+right: -7px;
+border-top: 2px solid;
+border-right: 2px solid;
+}
+.frame-corner.bottom {
+bottom: -7px;
+left: -7px;
+border-bottom: 2px solid;
+border-left: 2px solid;
+}
+.groom-scene h2 {
+font-family: 'Amiri',serif;
+font-size: 34px;
+margin: 18px 0 0;
+}
+.photo-caption {
+color: #e8d3ad;
+margin: 4px 0 20px;
+}
+/* العبارات */
+.poetry-scene {
+background:
+radial-gradient(ellipse at center,#4a0d13,#1a0307);
+}
+.section-mark {
+margin-bottom: 20px;
+}
+.poem-card {
+width: min(100%,520px);
+padding: 26px 20px;
+border: 1px solid rgba(217,173,88,.65);
+background:
+linear-gradient(145deg,#3a080eaa,#160307dd);
+box-shadow:
+inset 0 0 35px #a66b2420,
+0 15px 45px #0006;
+margin-bottom: 25px;
+}
+.poem-card p {
+font-family: 'Amiri',serif;
+font-size: clamp(23px,5.7vw,30px);
+line-height: 1.9;
+margin: 0;
+color: #fff0d3;
+}
+.poem-card p span {
+color: #e7a1a1;
+}
+.poem-card strong {
+color: #e7c27b;
+font-weight: 700;
+}
+.divider {
+font-size: 30px;
+color: var(--gold);
+padding: 8px;
+}
+/* تفاصيل الدعوة */
+.details-scene {
+background:
+radial-gradient(ellipse at center,#4a0d13,#180307);
+}
+.invitation-copy {
+font-family: 'Amiri',serif;
+font-size: clamp(21px,5vw,27px);
+line-height: 1.75;
+color: #f7e8ce;
+}
+.invitation-copy p {
+margin: 8px 0;
+}
+.invitation-copy b,
+.invitation-copy h2 {
+color: var(--gold);
+}
+.invitation-copy h2 {
+font-size: 40px;
+margin: 0;
+}
+.blessing {
+font-size: 20px;
+}
+/* التاريخ والوقت والمكان */
+.event-details {
+width: min(100%,520px);
+display: grid;
+grid-template-columns: repeat(3,1fr);
+gap: 8px;
+margin: 18px 0 22px;
+}
+.detail {
+border: 1px solid #b78b4d88;
+background: #31070d;
+padding: 13px 5px;
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+.detail-icon {
+font-size: 25px;
+color: var(--gold);
+}
+.detail small {
+color: #d8bd8d;
+}
+.detail strong {
+font-size: 13px;
+color: #fff0d4;
+}
+.map-button {
+margin: 0 auto;
+}
+.closing {
+font-family: 'Amiri',serif;
+font-size: 20px;
+color: #e7c987;
+margin: 24px 0 0;
+}
+/* أزرار المشاهد */
+.scene-controls {
+position: fixed;
+z-index: 5;
+bottom: 17px;
+left: 0;
+right: 0;
+display: flex;
+justify-content: center;
+gap: 12px;
+}
+.nav-dot {
+width: 9px;
+height: 9px;
+border-radius: 50%;
+border: 1px solid var(--gold);
+background: transparent;
+padding: 0;
+cursor: pointer;
+}
+.nav-dot.active {
+background: var(--gold);
+box-shadow: 0 0 12px var(--gold);
+}
+/* الشاشات الكبيرة */
+@media(min-width:700px) {
+.scene {
+padding-top: 60px;
+}
+.hero {
+max-width: 760px;
+margin: auto;
+}
+.groom-photo {
+max-height: 58vh;
+}
+.poem-card {
+padding: 32px 40px;
+}
+.details-scene {
+max-width: 760px;
+margin: auto;
+}
+}
+/* شاشات الموبايل */
+@media(max-width:380px) {
+.event-details {
+gap: 5px;
+}
+.detail strong {
+font-size: 11px;
+}
+.hanging i {
+width: 5px;
+}
+.poem-card {
+padding: 20px 13px;
+}
+}
